@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collocations & Idioms Challenge - Ms Ngoc Hai FTU</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --purple: #8854C0;
+            --yellow: #FDCB6E;
+            --mint: #00C9A7;
+            --correct: #00D26A;
+            --wrong: #FF4757;
+            --dark: #2D3436;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, var(--purple), var(--mint), var(--yellow), #E84393);
+            background-size: 400% 400%;
+            animation: loangMauNen 12s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes loangMauNen {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.18;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><circle cx='20' cy='20' r='5' fill='%23FFF'/><path d='M50 15 L55 25 L45 25 Z' fill='%23FFF'/><text x='70' y='30' font-size='12'>🐱</text><text x='15' y='75' font-size='12'>🍓</text><text x='80' y='80' font-size='12'>⭐</text><path d='M35 45 Q 40 40, 45 45 T 55 45' fill='none' stroke='%23FFF' stroke-width='2'/><text x='45' y='20' font-size='12'>☁️</text></svg>");
+        }
+
+        .header-panel {
+            text-align: center;
+            margin: 25px 0 10px 0;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 8px 30px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-panel h2 {
+            margin: 0;
+            font-size: 15px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 900;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .main-container {
+            width: 92%;
+            max-width: 820px;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #FFFFFF;
+            font-size: 25px;
+            font-weight: 900;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .quiz-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 0 rgba(0,0,0,0.15);
+            border: 4px solid var(--dark);
+            position: relative;
+        }
+
+        .question-number {
+            position: absolute;
+            top: -18px;
+            left: 20px;
+            background: var(--purple);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 14px;
+            box-shadow: 0 4px 0 #5b328c;
+            border: 3px solid var(--dark);
+        }
+
+        .vocabulary-box {
+            background: #E0F7FA;
+            border: 3px solid var(--dark);
+            border-radius: 18px;
+            padding: 18px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 0 var(--dark);
+        }
+
+        .vocabulary-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: #006064;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            border-bottom: 2px dashed #006064;
+            padding-bottom: 4px;
+        }
+
+        .vocabulary-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            font-size: 13.5px;
+            color: #004D40;
+            font-weight: 700;
+        }
+
+        @media(min-width: 600px) {
+            .vocabulary-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media(min-width: 600px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-button {
+            background: #FFFFFF;
+            border: 3px solid var(--dark);
+            border-radius: 18px;
+            padding: 16px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--dark);
+            box-shadow: 0 6px 0 var(--dark);
+            transition: all 0.1s ease;
+            text-align: left;
+            position: relative;
+            top: 0;
+        }
+
+        .option-button:hover:not(.disabled) {
+            transform: scale(1.025);
+            background: #FFF9E6;
+        }
+
+        .option-button:active:not(.disabled) {
+            top: 4px;
+            box-shadow: 0 2px 0 var(--dark);
+        }
+
+        .option-button.correct {
+            background-color: var(--correct) !important;
+            color: white !important;
+            box-shadow: 0 6px 0 #00A352 !important;
+            border-color: var(--dark) !important;
+        }
+
+        .option-button.wrong {
+            background-color: var(--wrong) !important;
+            color: white !important;
+            box-shadow: 0 6px 0 #CC3240 !important;
+            border-color: var(--dark) !important;
+        }
+
+        .option-button.disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .explanation-container {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #FFFDE7;
+            border: 3px solid var(--dark);
+            border-radius: 18px;
+            box-shadow: inset 0 4px 0 rgba(0,0,0,0.05);
+            display: none;
+            animation: expandSlow 0.3s ease-out forwards;
+        }
+
+        @keyframes expandSlow {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-title {
+            font-weight: 900;
+            font-size: 15px;
+            color: #D35400;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exp-step {
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .exp-step strong {
+            color: var(--purple);
+            font-weight: 700;
+        }
+
+        .shake-animation {
+            animation: shakeEffect 0.4s ease-in-out;
+        }
+
+        @keyframes shakeEffect {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .submit-bar {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .big-submit-btn {
+            background-color: #FF7675;
+            color: white;
+            border: 4px solid var(--dark);
+            border-radius: 50px;
+            padding: 18px 50px;
+            font-size: 22px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 10px 0 var(--dark);
+            position: relative;
+            top: 0;
+            transition: all 0.1s;
+        }
+
+        .big-submit-btn:hover {
+            transform: scale(1.05);
+            background-color: #ff5e5d;
+        }
+
+        .big-submit-btn:active {
+            top: 6px;
+            box-shadow: 0 4px 0 var(--dark);
+        }
+
+        .custom-popup-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .custom-popup-box {
+            background: #FFFFFF;
+            border: 4px solid var(--dark);
+            border-radius: 28px;
+            padding: 35px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 0 rgba(0,0,0,0.2);
+            animation: popUpAnim 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .popup-score {
+            font-size: 50px;
+            font-weight: 900;
+            color: #8854C0;
+            margin: 15px 0;
+        }
+
+        .popup-comment {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .popup-close-btn {
+            background: var(--mint);
+            color: white;
+            border: 3px solid var(--dark);
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 900;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--dark);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-panel">
+        <h2>Giáo viên tạo: Ms Ngoc Hai FTU</h2>
+    </div>
+
+    <div class="main-container">
+        <h1 class="section-title">🚀 COLLOCATIONS & IDIOMS MASTERY CHALLENGE 🎯</h1>
+        <div id="quiz-area-container"></div>
+
+        <div class="submit-bar">
+            <button class="big-submit-btn" onclick="submitExam()">NỘP BÀI XEM ĐIỂM 🎉</button>
+        </div>
+    </div>
+
+    <div class="custom-popup-overlay" id="result-popup">
+        <div class="custom-popup-box">
+            <h2 style="margin-top:0; font-weight:900; color:var(--dark);">BÀI THI HOÀN THÀNH!</h2>
+            <div class="popup-score" id="popup-score-text">0/20</div>
+            <div class="popup-comment" id="popup-comment-text">Lời nhận xét động viên ở đây!</div>
+            <button class="popup-close-btn" onclick="closePopup()">XEM LẠI BÀI GIẢI 📝</button>
+        </div>
+    </div>
+
+    <script>
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            try {
+                if (type === 'correct') {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    osc.connect(gain); gain.connect(audioContext.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                    osc.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                    osc.start(); osc.stop(audioContext.currentTime + 0.4);
+                } else {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    osc.connect(gain); gain.connect(audioContext.destination);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, audioContext.currentTime);
+                    osc.frequency.setValueAtTime(120, audioContext.currentTime + 0.15);
+                    osc.frequency.setValueAtTime(90, audioContext.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                    osc.start(); osc.stop(audioContext.currentTime + 0.4);
+                }
+            } catch (e) { console.log("Audio failure"); }
+        }
+
+        const questionsData = [
+            {
+                id: 1,
+                vocab: [
+                    "Push (v) /pʊʃ/: Ép buộc, thúc ép quá mức",
+                    "Act one's age (idiom): Cư xử đúng mực với lứa tuổi, bớt trẻ con",
+                    "Seriously (adv): Một cách nghiêm túc"
+                ],
+                q: "Don't push him too hard; he's just a child and he needs to learn to act his ________.",
+                options: [
+                    { text: "year", correct: false },
+                    { text: "age", correct: true },
+                    { text: "time", correct: false },
+                    { text: "term", correct: false }
+                ],
+                explain: {
+                    trans: "Đừng thúc ép thằng bé quá mức; nó chỉ là một đứa trẻ và nó cần phải học cách cư xử đúng với lứa tuổi của mình.",
+                    opts: [
+                        "A. year (n): năm, tuổi.",
+                        "B. age (n): tuổi tác (act one's age: cư xử đúng mực phù hợp với lứa tuổi).",
+                        "C. time (n): thời gian.",
+                        "D. term (n): kỳ hạn, học kỳ."
+                    ],
+                    why: "Ta có thành ngữ cố định (Idiom): 'act one's age' mang ý nghĩa nhắc nhở ai đó nên cư xử chín chắn, chững chạc tương xứng với số tuổi thực tế của họ thay vì làm trò trẻ con.",
+                    wrong: "Các danh từ khác hoàn toàn không nằm trong bộ từ cấu thành nên cụm thành ngữ chuẩn của mảng từ vựng Destination B2."
+                }
+            },
+            {
+                id: 2,
+                vocab: [
+                    "Confidential (adj) /ˌkɑːn.fəˈden.ʃəl/: Bí mật, bảo mật, tối mật",
+                    "Conduct (v) /kənˈdʌkt/: Tiến hành, thực hiện (cuộc họp, khảo sát)",
+                    "After hours (idiom): Sau giờ làm việc hành chính chính thức"
+                ],
+                q: "The project was highly confidential, so the team had to conduct their meetings ________ hours.",
+                options: [
+                    { text: "out", correct: false },
+                    { text: "after", correct: true },
+                    { text: "past", correct: false },
+                    { text: "over", correct: false }
+                ],
+                explain: {
+                    trans: "Dự án này mang tính bảo mật cao, vì vậy toàn đội đã phải tiến hành các cuộc họp của họ sau giờ làm việc.",
+                    opts: [
+                        "A. out (prep): ra ngoài.",
+                        "B. after (prep): sau khi (after hours: diễn ra sau thời gian làm việc hành chính theo quy định).",
+                        "C. past (prep): quá, đi qua.",
+                        "D. over (prep): bên trên, xuyên suốt."
+                    ],
+                    why: "Cụm cụm từ cố định cố định: 'after hours' dùng để diễn tả các hoạt động, sự kiện diễn ra ngoài khung giờ làm việc văn phòng chính thức (thường là để đảm bảo tính riêng tư hoặc bảo mật như từ khóa *highly confidential* đã gợi ý).",
+                    wrong: "Các giới từ A, C, D khi đi ghép với 'hours' không tạo thành cụm từ mang ý nghĩa thời gian tăng ca/sau giờ hành chính hợp lệ."
+                }
+            },
+            {
+                id: 3,
+                vocab: [
+                    "Presentation (n) /ˌprez.ənˈteɪ.ʃən/: Bài thuyết trình, bài báo cáo",
+                    "Important (adj): Quan trọng, thiết yếu",
+                    "Be about to V (idiom): Sắp sửa làm việc gì ngay tức khắc"
+                ],
+                q: "I can't talk right now because I am ________ to leave for a very important presentation.",
+                options: [
+                    { text: "about", correct: true },
+                    { text: "around", correct: false },
+                    { text: "approximately", correct: false },
+                    { text: "nearly", correct: false }
+                ],
+                explain: {
+                    trans: "Tôi không thể nói chuyện vào lúc này vì tôi đang chuẩn bị rời đi để tham dự một bài thuyết trình vô cùng quan trọng.",
+                    opts: [
+                        "A. about (adj): sắp sửa (be about to do sth: chuẩn bị làm gì ngay liền lập tức).",
+                        "B. around (prep): xung quanh, khoảng chừng.",
+                        "C. approximately (adv): xấp xỉ khoảng chừng.",
+                        "D. nearly (adv): gần như, suýt nữa."
+                    ],
+                    why: "Cấu trúc ngữ pháp chỉ tương lai siêu gần cận kề: 'S + be + about + to-V' diễn tả một sự việc chủ thể chuẩn bị nhấc chân lên thực hiện ngay trong tích tắc.",
+                    wrong: "Mặc dù C và D cũng mang nghĩa áng chừng khoảng thời gian nhưng chúng không thể đi đôi kết hợp trực tiếp đứng trước động từ có 'to' (to leave) để tạo cấu trúc tương lai gần."
+                }
+            },
+            {
+                id: 4,
+                vocab: [
+                    "Expense (n) /ɪkˈspens/: Chi phí, khoản chi tiêu tiền bạc",
+                    "Log (v) /lɔːɡ/: Ghi lại, đăng nhập hệ thống, cập nhật sổ sách",
+                    "From day to day (idiom): Thay đổi theo từng ngày, cập nhật hàng ngày"
+                ],
+                q: "Expenses are calculated from day to ________, so we need to log every single transaction immediately.",
+                options: [
+                    { text: "day", correct: true },
+                    { text: "night", correct: false },
+                    { text: "tomorrow", correct: false },
+                    { text: "week", correct: false }
+                ],
+                explain: {
+                    trans: "Các khoản chi phí được tính toán theo từng ngày một, vì vậy chúng ta cần phải ghi chép lại mọi giao dịch ngay lập tức.",
+                    opts: [
+                        "A. day (n): ngày (from day to day: liên tục qua từng ngày, diễn tiến hàng ngày).",
+                        "B. night (n): đêm.",
+                        "C. tomorrow (n): ngày mai.",
+                        "D. week (n): tuần."
+                    ],
+                    why: "Cấu trúc thành ngữ thời gian diễn tả một việc xảy ra đều đặn, tính toán cập nhật liên tục qua mỗi ngày tịnh tiến: 'from day to day' (hàng ngày / theo từng ngày). Vế sau nhấn mạnh việc phải ghi chép mọi giao dịch ngay lập tức (*log immediately*) bổ trợ cho việc tính toán hàng ngày này.",
+                    wrong: "Các phương án B, C, D không tạo thành một cụm từ đi đôi mang ý nghĩa diễn tiến thời gian chuẩn xác."
+                }
+            },
+            {
+                id: 5,
+                vocab: [
+                    "Legal department (n phrase): Phòng pháp chế, ban pháp lý của công ty",
+                    "Feedback (n) /ˈfiːd.bæk/: Ý kiến phản hồi, lời nhận xét đánh giá",
+                    "In due course (idiom): Vào thời điểm thích hợp trong tương lai"
+                ],
+                q: "The legal department will review the contract and give us their feedback in ________ course.",
+                options: [
+                    { text: "due", correct: true },
+                    { text: "right", correct: false },
+                    { text: "proper", correct: false },
+                    { text: "exact", correct: false }
+                ],
+                explain: {
+                    trans: "Phòng pháp chế sẽ xem xét hợp đồng và đưa ra ý kiến phản hồi cho chúng ta vào thời điểm thích hợp sắp tới.",
+                    opts: [
+                        "A. due (adj): đến hạn, thích đáng (in due course: đúng thời điểm, vào thời gian thích hợp theo tiến độ).",
+                        "B. right (adj): đúng đắn.",
+                        "C. proper (adj): thích hợp, chuẩn mực.",
+                        "D. exact (adj): chính xác."
+                    ],
+                    why: "Cụm cụm từ cố định (Collocation) trang trọng trong văn phong doanh nghiệp: 'in due course' mang ý nghĩa là điều gì đó sẽ xảy ra vào một thời điểm thích hợp, tự nhiên theo đúng trình tự tiến độ công việc, không cần vội vã.",
+                    wrong: "Các tính từ khác dù mang nghĩa đúng đắn hay thích hợp nhưng khi ghép với danh từ 'course' không tạo thành cụm thành ngữ cố định mang sắc thái này."
+                }
+            },
+            {
+                id: 6,
+                vocab: [
+                    "Traffic congestion (n phrase): Tình trạng kẹt xe, tắc nghẽn giao thông",
+                    "Public transport (n phrase): Phương tiện giao thông công cộng",
+                    "No end in sight (idiom): Không có dấu hiệu kết thúc, kéo dài vô tận"
+                ],
+                q: "There is no end in ________ to the traffic congestion in this city unless they improve public transport.",
+                options: [
+                    { text: "view", correct: false },
+                    { text: "sight", correct: true },
+                    { text: "look", correct: false },
+                    { text: "mind", correct: false }
+                ],
+                explain: {
+                    trans: "Không có dấu hiệu kết thúc nào cho tình trạng tắc nghẽn giao thông ở thành phố này trừ khi họ cải thiện phương tiện giao thông công cộng.",
+                    opts: [
+                        "A. view (n): tầm nhìn, phong cảnh.",
+                        "B. sight (n): tầm nhìn, thị lực (there is no end in sight to sth: không thấy điểm dừng, không có dấu hiệu kết thúc của việc gì).",
+                        "C. look (n): cái nhìn.",
+                        "D. mind (n): tâm trí."
+                    ],
+                    why: "Thành ngữ cố định (Idiom) chỉ một thực trạng tồi tệ kéo dài liên miên và trong tương lai gần không thấy có bất kỳ manh mối, dấu hiệu biến chuyển kết thúc nào: 'there is no end in sight to something'.",
+                    wrong: "Học sinh dễ chọn bẫy từ 'view' do nghĩa tương đồng tiếng Việt, nhưng collocations quy định bắt buộc phải là danh từ 'sight'."
+                }
+            },
+            {
+                id: 7,
+                vocab: [
+                    "Hometown (n) /ˈhoʊm.taʊn/: Quê nhà, nơi sinh ra lớn lên",
+                    "Capital city (n phrase): Thành phố thủ đô",
+                    "Ever since (idiom): Kể từ thời điểm đó cho tới tận bây giờ"
+                ],
+                q: "Since she left her hometown three years ago, she has been living in the capital city ________ ever.",
+                options: [
+                    { text: "for", correct: false },
+                    { text: "since", correct: true },
+                    { text: "forever", correct: false },
+                    { text: "from", correct: false }
+                ],
+                explain: {
+                    trans: "Kể từ khi rời quê hương ba năm trước, cô ấy đã sống ở thành phố thủ đô từ đó cho đến tận bây giờ.",
+                    opts: [
+                        "A. for (prep): khoảng (chỉ thời gian).",
+                        "B. since (prep/conj): kể từ khi (since ever / ever since: liên tục suốt từ mốc thời gian đó đến nay).",
+                        "C. forever (adv): mãi mãi trường tồn.",
+                        "D. from (prep): từ."
+                    ],
+                    why: "Trạng từ cấu trúc đảo đứng sau nhấn mạnh tính liên tục của mốc thời gian kéo dài bắt nguồn từ quá khứ đến hiện tại: cụm từ cố định luôn luôn là 'ever since' (hoặc viết đảo đuôi thành 'since ever' tùy phom câu ngữ cảnh bổ trợ).",
+                    wrong: "Các phương án A, C, D đặt vào vị trí trống này hoàn toàn sai cấu trúc ngữ pháp bổ trợ cho từ 'ever'."
+                }
+            },
+            {
+                id: 8,
+                vocab: [
+                    "Never mind (idiom): Đừng bận tâm, không sao đâu (lời an ủi khích lệ)",
+                    "Assignment (n): Bài tập lớn, nhiệm vụ được giao nộp",
+                    "Submit (v): Giao nộp hồ sơ văn bản"
+                ],
+                q: "Never ________ if you couldn't finish the assignment today; you can always submit it tomorrow morning.",
+                options: [
+                    { text: "care", correct: false },
+                    { text: "mind", correct: true },
+                    { text: "look", correct: false },
+                    { text: "matter", correct: false }
+                ],
+                explain: {
+                    trans: "Không sao đâu nếu bạn không thể hoàn thành bài tập ngày hôm nay; bạn luôn có thể nộp nó vào sáng mai mà.",
+                    opts: [
+                        "A. care (v): bận tâm, quan tâm chăm sóc.",
+                        "B. mind (v): phiền lòng, bận tâm (Never mind = Đừng bận tâm, không sao đâu).",
+                        "C. look (v): nhìn.",
+                        "D. matter (v): có ý nghĩa quan trọng."
+                    ],
+                    why: "Cụm cụm từ giao tiếp thành ngữ cố định dùng để đưa ra lời trấn an, xoa dịu an ủi đối phương khi họ làm sai hoặc chưa hoàn thành một mục tiêu: 'Never mind' (Đừng lo / Không sao đâu).",
+                    wrong: "Cụm từ 'Never matter' không tồn tại; 'Never care' sai sắc thái chức năng giao tiếp an ủi khích lệ học sinh này."
+                }
+            },
+            {
+                id: 9,
+                vocab: [
+                    "Newly elected (adj phrase): Mới trúng cử, mới được bầu chọn",
+                    "Officially (adv) /əˈfɪʃ.əl.i/: Một cách chính thức, hợp pháp",
+                    "Take office (idiom): Chính thức nhậm chức, nhận quyền lực lãnh đạo"
+                ],
+                q: "The newly elected president will officially ________ office at the beginning of next month.",
+                options: [
+                    { text: "hold", correct: false },
+                    { text: "take", correct: true },
+                    { text: "run", correct: false },
+                    { text: "make", correct: false }
+                ],
+                explain: {
+                    trans: "Vị tổng thống mới đắc cử sẽ chính thức nhậm chức vào đầu tháng tới.",
+                    opts: [
+                        "A. hold (v): nắm giữ (hold office = đang tại chức).",
+                        "B. take (v): tiếp quản, nhận lấy (take office = bắt đầu nhậm chức, bước vào phòng làm việc lãnh đạo).",
+                        "C. run (v): chạy, vận hành (run for office = tham gia cuộc đua tranh cử).",
+                        "D. make (v): chế tạo."
+                    ],
+                    why: "Cụm cụm từ cố định chỉ khoảnh khắc bắt đầu tiếp quản vị trí quyền lực nhà nước chính thức của một chính trị gia sau khi thắng cử: 'take office' (nhậm chức).",
+                    wrong: "Động từ 'hold office' chỉ dùng cho trạng thái tĩnh đang làm việc tại vị chứ không chỉ hành động chuyển giao bước vào nhậm chức vào đầu tháng tới; 'run office' sai ngữ cảnh."
+                }
+            },
+            {
+                id: 10,
+                vocab: [
+                    "Veer (v) /vɪr/: Quay ngoắt hướng đi, lạng lách bất ngờ đổi làn đường",
+                    "Lane (n) /leɪn/: Làn đường giao thông xe cộ",
+                    "Split second (n phrase): Một phần cực nhỏ của giây, khoảnh khắc cực nhanh"
+                ],
+                q: "The decision had to be made in a ________ second when the car suddenly veered into our lane.",
+                options: [
+                    { text: "broken", correct: false },
+                    { text: "split", correct: true },
+                    { text: "half", correct: false },
+                    { text: "light", correct: false }
+                ],
+                explain: {
+                    trans: "Quyết định đã phải được đưa ra trong vòng một phần phần trăm giây khi chiếc xe đó bất ngờ lạng lách sang làn đường của chúng tôi.",
+                    opts: [
+                        "A. broken (adj): bị đập vỡ.",
+                        "B. split (adj): bị chẻ đôi, chia cắt (a split second = một cái chớp mắt, một phần cực ngắn của giây).",
+                        "C. half (n/adj): một nửa.",
+                        "D. light (adj): ánh sáng, nhẹ."
+                    ],
+                    why: "Cụm cụm từ cố định collocations mô tả một khoảnh khắc diễn ra quá nhanh chóng, nguy cấp đòi hỏi phản ứng ngay tức thì trong nháy mắt: 'in a split second' (trong một phần tích tắc của giây). Ng ngữ cảnh xe lạng sang làn (*suddenly veered*) chứng minh tính khẩn cấp này.",
+                    wrong: "Các từ bẻ gãy, một nửa hay ánh sáng không đi với danh từ 'second' để chỉ khoảnh khắc thời gian nguy cấp."
+                }
+            },
+            {
+                id: 11,
+                vocab: [
+                    "Dedicated (adj) /ˈded.ə.keɪ.t̬ɪd/: Tận tụy, cống hiến hết mình",
+                    "Research group (n phrase): Nhóm nghiên cứu khoa học học thuật",
+                    "Right from the start (idiom): Ngay từ lúc khởi đầu ban đầu"
+                ],
+                q: "Right from the ________, Linda proved herself to be one of the most dedicated members of the research group.",
+                options: [
+                    { text: "start", correct: true },
+                    { text: "launch", correct: false },
+                    { text: "open", correct: false },
+                    { text: "base", correct: false }
+                ],
+                explain: {
+                    trans: "Ngay từ lúc khởi đầu, Linda đã chứng minh bản thân là một trong những thành viên tận tụy cống hiến nhất của nhóm nghiên cứu.",
+                    opts: [
+                        "A. start (n): sự bắt đầu (right from the start = ngay từ mốc ban đầu).",
+                        "B. launch (n): sự ra mắt, hạ thủy (sản phẩm, tàu thuyền).",
+                        "C. open (v/n): mở cửa.",
+                        "D. base (n): nền tảng căn cứ."
+                    ],
+                    why: "Cụm từ cố định chỉ trạng thái thời gian diễn ra ngay từ những mốc giây phút đầu tiên của một tiến trình lịch sử công việc: 'right from the start' (ngay từ đầu).",
+                    wrong: "Từ 'launch' chỉ dùng cho chiến dịch ra mắt sản phẩm hoặc sự kiện khai trương thương mại doanh nghiệp, không đi thành trạng ngữ chỉ phẩm chất cống hiến của cá nhân nhân sự từ đầu."
+                }
+            },
+            {
+                id: 12,
+                vocab: [
+                    "Guess (v) /ɡes/: Phỏng đoán, đoán mò ý kiến",
+                    "Disguise (n/v) /dɪsˈɡaɪz/: Cải trang, ẩn danh cải danh",
+                    "In a million years (idiom): Có nằm mơ cũng không bao giờ đoán ra"
+                ],
+                q: "I would never in a ________ years have guessed that Mr. Thomas was actually a famous author in disguise.",
+                options: [
+                    { text: "billion", correct: false },
+                    { text: "million", correct: true },
+                    { text: "thousand", correct: false },
+                    { text: "hundred", correct: false }
+                ],
+                explain: {
+                    trans: "Có nằm mơ trong vòng một triệu năm tôi cũng không bao giờ đoán ra được ông Thomas thực chất lại là một tác giả nổi tiếng cải trang.",
+                    opts: [
+                        "A. billion (num): một tỷ.",
+                        "B. million (num): một triệu (never in a million years: không bao giờ, có nằm mơ cũng không thể xảy ra).",
+                        "C. thousand (num): một nghìn.",
+                        "D. hundred (num): một trăm."
+                    ],
+                    why: "Thành ngữ cường điệu phóng đại (Idiom) dùng để khẳng định sự bất ngờ tuyệt đối hoặc tuyên bố một việc không bao giờ có thể xảy ra trong tư duy nhận thức: 'never in a million years'.",
+                    wrong: "Dù dịch nghĩa phóng đại số lượng năm nhưng số lượng quy định bất biến của bộ thành ngữ tiếng Anh phải là từ 'million'."
+                }
+            },
+            {
+                id: 13,
+                vocab: [
+                    "Solution (n) /səˈluː.ʃən/: Giải pháp, cách xử lý vấn đề",
+                    "Unpredictable (adj) /ˌʌn.prɪˈdɪk.tə.bəl/: Không thể dự đoán trước được",
+                    "In the long run (idiom): Về lâu về dài, kết cục lâu dài"
+                ],
+                q: "Although the solution seems effective for now, it might cause some unpredictable issues in the long ________.",
+                options: [
+                    { text: "term", correct: false },
+                    { text: "time", correct: false },
+                    { text: "frame", correct: false },
+                    { text: "run", correct: true }
+                ],
+                explain: {
+                    trans: "Mặc dù giải pháp có vẻ hiệu quả vào lúc này, nhưng nó có thể gây ra một số vấn đề không thể dự đoán trước được về lâu về dài.",
+                    opts: [
+                        "A. term (n): kỳ hạn (in the long term = về mặt dài hạn).",
+                        "B. time (n): thời gian.",
+                        "C. frame (n): khung cấu trúc (timeframe).",
+                        "D. run (n): tiến trình hành động (in the long run = kết cục về lâu về dài)."
+                    ],
+                    why: "Cụm thành ngữ cố định diễn tả viễn cảnh hệ quả cuối cùng sau khi đi hết một chuỗi diễn tiến dài lịch sử: 'in the long run'. Đề bài gài bẫy từ 'term' của cụm 'in the long term' nhưng mảng từ vựng Destination B2 cố định cho câu này chính là thành ngữ 'run'.",
+                    wrong: "Các từ khác không tạo thành cụm thành ngữ tương xứng đặc tả hệ quả tự nhiên sau một quá trình dài."
+                }
+            },
+            {
+                id: 14,
+                vocab: [
+                    "Stubborn (adj) /ˈstʌb.ɚn/: Ương bướng, cứng đầu, ngoan cố",
+                    "Hospitality industry (n phrase): Ngành dịch vụ nhà hàng - khách sạn - du lịch",
+                    "Part of the job (idiom): Bản chất công việc, phần bắt buộc phải chấp nhận của nghề"
+                ],
+                q: "Dealing with stubborn customers is just part of the ________ when you work in the hospitality industry.",
+                options: [
+                    { text: "job", correct: true },
+                    { text: "work", correct: false },
+                    { text: "career", correct: false },
+                    { text: "profession", correct: false }
+                ],
+                explain: {
+                    trans: "Đối phó với những khách hàng bướng bỉnh bướng bỉnh chỉ là một phần bản chất công việc của bạn khi bạn làm việc trong ngành dịch vụ khách sạn.",
+                    opts: [
+                        "A. job (n): việc làm (part of the job = một phần tính chất công việc bắt buộc phải chấp nhận).",
+                        "B. work (n): công việc lao động chung.",
+                        "C. career (n): sự nghiệp lâu dài.",
+                        "D. profession (n): nghề nghiệp có chuyên môn cao."
+                    ],
+                    why: "Cụm từ collocations khẩu ngữ chỉ một khó khăn, một khía cạnh phiền toái đặc thù của công việc mà bạn không thể né tránh, bắt buộc phải học cách chung sống chấp nhận: 'part of the job'.",
+                    wrong: "Work là danh từ không đếm được không tạo thành cấu trúc cụm cố định mang sắc thái thừa nhận trách nhiệm nghề nghiệp này."
+                }
+            },
+            {
+                id: 15,
+                vocab: [
+                    "Proper conversation (n phrase): Cuộc nói chuyện, tâm sự tử tế tử tế đàng hoàng",
+                    "Feel like ages (idiom): Cảm giác như đã hàng thế kỷ trôi qua, lâu lắm rồi"
+                ],
+                q: "It feels like ________ since we last sat down and had a proper conversation over coffee.",
+                options: [
+                    { text: "age", correct: false },
+                    { text: "ages", correct: true },
+                    { text: "years", correct: false },
+                    { text: "times", correct: false }
+                ],
+                explain: {
+                    trans: "Cảm giác như đã từ rất lâu rồi kể từ lần cuối chúng ta ngồi lại và có một cuộc trò chuyện đàng hoàng bên ly cà phê.",
+                    opts: [
+                        "A. age (n): tuổi tác thời đại.",
+                        "B. ages (n số nhiều): hàng thế kỷ (it feels like ages = cảm giác như đã lâu lắm rồi).",
+                        "C. years (n số nhiều): nhiều năm.",
+                        "D. times (n số nhiều): thời gian."
+                    ],
+                    why: "Thành ngữ phóng đại thời gian dùng trong giao tiếp đời sống: 'It feels like ages since...' đặc tả cảm giác nhớ nhung, thời gian trôi qua quá lâu kể từ mốc sự kiện quá khứ xảy ra.",
+                    wrong: "Từ age ở dạng số ít không mang sắc thái phóng đại thời gian kéo dài của thành ngữ này; 'years' không đi đôi cấu trúc cảm giác 'feels like' tự nhiên bằng danh từ số nhiều 'ages'."
+                }
+            },
+            {
+                id: 16,
+                vocab: [
+                    "Move forward (v phrase): Tiến về phía trước, tiến triển tốt",
+                    "Focused on (adj phrase): Tập trung tư duy cao độ vào việc gì",
+                    "Smoothly (adv): Một cách trôi chảy, suôn sẻ"
+                ],
+                q: "The project is moving forward smoothly because everyone is fully focused ________ the job.",
+                options: [
+                    { text: "in", correct: false },
+                    { text: "on", correct: true },
+                    { text: "at", correct: false },
+                    { text: "with", correct: false }
+                ],
+                explain: {
+                    trans: "Dự án đang tiến triển vô cùng suôn sẻ bởi vì tất cả mọi người đều tập trung hoàn toàn vào công việc.",
+                    opts: [
+                        "A. in (prep): trong.",
+                        "B. on (prep): trên (focused on sth = tập trung vào cái gì).",
+                        "C. at (prep): tại.",
+                        "D. with (prep): với."
+                    ],
+                    why: "Giới từ cố định quy định bắt buộc đi kèm sau tính từ/phân từ chỉ trạng thái tập trung trí tuệ 'focused': 'be focused + on + something/doing something' (tập trung vào cái gì).",
+                    wrong: "Các giới từ A, C, D đều vi phạm quy tắc kết hợp collocations ngữ pháp cơ bản của động từ/tính từ focus."
+                }
+            },
+            {
+                id: 17,
+                vocab: [
+                    "Staying up (gerund): Việc thức khuya, không đi ngủ sớm",
+                    "All hours of the night (idiom): Thức xuyên đêm, thức đến tận rạng sáng",
+                    "Video games (n số nhiều): Trò chơi điện tử"
+                ],
+                q: "He has a habit of staying up until all ________ of the night playing video games online.",
+                options: [
+                    { text: "times", correct: false },
+                    { text: "hours", correct: true },
+                    { text: "moments", correct: false },
+                    { text: "periods", correct: false }
+                ],
+                explain: {
+                    trans: "Anh ta có thói quen thức khuya đến tận đêm muộn rạng sáng để chơi trò chơi điện tử trực tuyến.",
+                    opts: [
+                        "A. times (n số nhiều): thời gian.",
+                        "B. hours (n số nhiều): giờ giấc (until all hours of the night = thức đến tận đêm muộn, rạng sáng, bất kể giờ giấc).",
+                        "C. moments (n số nhiều): các khoảnh khắc.",
+                        "D. periods (n số nhiều): các giai đoạn."
+                    ],
+                    why: "Thành ngữ chỉ thói quen sinh hoạt vô điều độ, thức khuya lội đêm xuyên suốt thời gian ngủ nghỉ của người khác: 'until all hours of the night/day' (đến tận đêm muộn/rạng sáng).",
+                    wrong: "Các danh từ khác hoàn toàn không nằm trong bộ từ cấu thành nên thành ngữ đặc tả thói quen thức đêm vô tội vạ này."
+                }
+            },
+            {
+                id: 18,
+                vocab: [
+                    "Management (n) /ˈmæn.ədʒ.mənt/: Ban quản lý, ban giám đốc",
+                    "Informal dress code (n phrase): Quy định trang phục tự do, không chính thức",
+                    "Put an end to (v phrase): Chấm dứt triệt tiêu cái gì"
+                ],
+                q: "Management decided to put an end ________ the informal dress code after several complaints from clients.",
+                options: [
+                    { text: "to", correct: true },
+                    { text: "on", correct: false },
+                    { text: "with", correct: false },
+                    { text: "for", correct: false }
+                ],
+                explain: {
+                    trans: "Ban quản lý đã quyết định chấm dứt quy định ăn mặc tự do sau vài lời phàn nàn chỉ trích từ phía khách hàng.",
+                    opts: [
+                        "A. to (prep): tới (put an end to sth = đặt dấu chấm hết, chấm dứt hoàn toàn việc gì).",
+                        "B. on (prep): trên.",
+                        "C. with (prep): với.",
+                        "D. for (prep): dành cho."
+                    ],
+                    why: "Cấu trúc kết hợp giới từ của cụm từ chỉ hành động tiêu diệt, chấm dứt hoàn toàn một thực trạng rắc rối: 'put an end + to + something'.",
+                    wrong: "Các giới từ B, C, D sai phạm hoàn toàn cấu trúc collocations bắt buộc của nhóm thành ngữ này."
+                }
+            },
+            {
+                id: 19,
+                vocab: [
+                    "Stunning (adj) /ˈstʌn.ɪŋ/: Lộng lẫy, tuyệt đẹp kinh ngạc",
+                    "Lobby (n) /ˈlɑː.bi/: Sảnh chờ chính của tòa nhà/khách sạn",
+                    "Piece of work (n phrase): Tác phẩm nghệ thuật, công trình nghệ thuật phẩm"
+                ],
+                q: "That stunning piece of ________ displayed in the main lobby was hand-carved by a local artist.",
+                options: [
+                    { text: "job", correct: false },
+                    { text: "work", correct: true },
+                    { text: "task", correct: false },
+                    { text: "career", correct: false }
+                ],
+                explain: {
+                    trans: "Tác phẩm nghệ thuật tuyệt đẹp được trưng bày ở sảnh chính đó là do một nghệ sĩ địa phương khắc tay thủ công.",
+                    opts: [
+                        "A. job (n): việc làm cụ thể.",
+                        "B. work (n): tác phẩm nghệ thuật, công trình sáng tạo (a piece of work).",
+                        "C. task (n): nhiệm vụ bài tập.",
+                        "D. career (n): sự nghiệp."
+                    ],
+                    why: "Cụm danh từ đo lường ghép cố định chỉ một tác phẩm mỹ thuật, hội họa, điêu khắc sáng tạo nói chung của nghệ sĩ: 'a piece of work' (hoặc 'a work of art'). Dữ kiện đục đẽo khắc tay (*hand-carved*) chứng minh đây là sản phẩm thủ công mỹ nghệ.",
+                    wrong: "Từ 'job' hay 'task' chỉ công việc bổn phận được giao để kiếm tiền hoặc chấm điểm, không dùng mọc ra định lượng cho một bức tượng điêu khắc nghệ thuật."
+                }
+            },
+            {
+                id: 20,
+                vocab: [
+                    "Tight (adj) /taɪt/: Dày đặc, sít sao, khít khao (lịch trình)",
+                    "Meeting (n): Cuộc họp, buổi gặp gỡ đối tác",
+                    "On time (idiom): Đúng giờ hẹn (không lệch một phút)"
+                ],
+                q: "The schedule is tight, so please make sure you arrive exactly ________ time for the meeting.",
+                options: [
+                    { text: "in", correct: false },
+                    { text: "on", correct: true },
+                    { text: "at", correct: false },
+                    { text: "by", correct: false }
+                ],
+                explain: {
+                    trans: "Lịch trình rất dày đặc, vì vậy vui lòng đảm bảo rằng bạn đến chính xác đúng giờ cho cuộc họp.",
+                    opts: [
+                        "A. in (prep): trong (in time = kịp lúc, suýt trễ).",
+                        "B. on (prep): trên (on time = đúng giờ hẹn cố định trật tự).",
+                        "C. at (prep): tại.",
+                        "D. by (prep): bởi trước mốc."
+                    ],
+                    why: "Do câu nhấn mạnh lịch trình khít khao sít sao 'the schedule is tight' và đòi hỏi độ chính xác tuyệt đối theo đồng hồ vặn lịch 'arrive exactly'. Trạng từ chỉ hành vi có mặt chuẩn giờ hẹn cố định quy định là 'on time'.",
+                    wrong: "Cụm 'in time' mang nghĩa kịp thời ngay trước khi quá muộn (ví dụ: cấp cứu kịp lúc), không thể kết hợp với trạng từ yêu cầu độ chính xác tuyệt đối từng phút như 'exactly' trong cuộc họp hội nghị."
+                }
+            }
+        ];
+
+        function shuffleAnswersArray(array) {
+            let current = [...array];
+            for (let i = current.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [current[i], current[j]] = [current[j], current[i]];
+            }
+            return current;
+        }
+
+        let totalAnsweredCount = 0;
+        let runningCorrectScore = 0;
+        let questionLockStates = new Array(questionsData.length).fill(false);
+
+        function initializeQuiz() {
+            const container = document.getElementById('quiz-area-container');
+            container.innerHTML = "";
+
+            questionsData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                card.id = `q-card-${index}`;
+
+                let shuffledOpts = shuffleAnswersArray(item.options);
+
+                let optionsMarkup = shuffledOpts.map(opt => `
+                    <button class="option-button" onclick="evaluateChoice(${index}, ${opt.correct}, this)">
+                        ${opt.text}
+                    </button>
+                `).join('');
+
+                let vocabMarkup = item.vocab.map(v => `<div>🔹 ${v}</div>`).join('');
+
+                card.innerHTML = `
+                    <div class="question-number">Question ${index + 1}</div>
+                    
+                    <div class="vocabulary-box">
+                        <div class="vocabulary-title">📚 Kho Từ Vựng Nền Tảng Cứu Cánh (Mục tiêu 5 điểm):</div>
+                        <div class="vocabulary-list">${vocabMarkup}</div>
+                    </div>
+
+                    <div class="question-text">${item.q}</div>
+                    <div class="options-container">${optionsMarkup}</div>
+                    
+                    <div class="explanation-container" id="exp-${index}">
+                        <div class="exp-title">💡 PHÂN TÍCH CHUYÊN SÂU TỪ MS NGOC HAI FTU:</div>
+                        <div class="exp-step"><strong>Bước 1 (Dịch nghĩa câu):</strong> "${item.explain.trans}"</div>
+                        <div class="exp-step"><strong>Bước 2 (Giải nghĩa các từ loại phương án):</strong><br>${item.explain.opts.join('<br>')}</div>
+                        <div class="exp-step"><strong>Bước 3 (Vì sao chọn đáp án này?):</strong> ${item.explain.why}</div>
+                        <div class="exp-step"><strong>Bước 4 (Vì sao các câu còn lại SAI?):</strong> ${item.explain.wrong}</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.evaluateChoice = function(qIdx, isCorrect, btnElement) {
+            if (questionLockStates[qIdx]) return;
+            questionLockStates[qIdx] = true;
+            totalAnsweredCount++;
+
+            const card = document.getElementById(`q-card-${qIdx}`);
+            const explanationPanel = document.getElementById(`exp-${qIdx}`);
+            const siblingButtons = card.querySelectorAll('.option-button');
+
+            siblingButtons.forEach(btn => btn.classList.add('disabled'));
+            explanationPanel.style.display = "block";
+
+            let correctText = questionsData[qIdx].options.find(o => o.correct).text;
+
+            if (isCorrect) {
+                btnElement.classList.add('correct');
+                runningCorrectScore++;
+                playSound('correct');
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#8854C0', '#FDCB6E', '#00C9A7', '#FF7675']
+                });
+            } else {
+                btnElement.classList.add('wrong');
+                card.classList.add('shake-animation');
+                playSound('wrong');
+
+                siblingButtons.forEach(btn => {
+                    if (btn.innerText.trim() === correctText.trim()) {
+                        btn.classList.add('correct');
+                    }
+                });
+
+                setTimeout(() => {
+                    card.classList.remove('shake-animation');
+                }, 400);
+            }
+        }
+
+        window.submitExam = function() {
+            if (totalAnsweredCount < questionsData.length) {
+                if (!confirm("Các em ơi, học sinh chưa hoàn thành hết tất cả 20 câu hỏi trắc nghiệm đâu nè. Vẫn muốn nộp bài chứ?")) return;
+            }
+
+            const modalOverlay = document.getElementById('result-popup');
+            const scoreText = document.getElementById('popup-score-text');
+            const commentText = document.getElementById('popup-comment-text');
+
+            scoreText.innerText = `${runningCorrectScore}/${questionsData.length}`;
+            modalOverlay.style.display = "flex";
+
+            const percent = (runningCorrectScore / questionsData.length) * 100;
+            if (percent === 100) {
+                commentText.innerText = "Tuyệt đối xuất sắc! Em quả thực là thiên tài cụm từ cố định hệ B2 nâng cao của lớp Ms Ngọc Hải FTU! 👑🥇✨";
+            } else if (percent >= 80) {
+                commentText = "Làm bài rất giỏi! Vốn từ vựng collocations hệ B2 nâng cao của em cực kỳ vững chắc rồi đấy! 🌟🎉";
+            } else if (percent >= 50) {
+                commentText = "Khá tốt nè! Em hãy đọc thật kỹ lại phần nội dung phân tích giải thích 4 bước cô viết để khắc phục các lỗi sai nhé! 💪📚";
+            } else {
+                commentText = "Đừng nản lòng em nhé! Cụm từ cố định và thành ngữ luôn yêu cầu sự tích lũy bền bỉ. Học kỹ kho từ vựng cứu cánh phía trên và làm lại nha! Cô luôn tin em! 💖⭐";
+            }
+        }
+
+        window.closePopup = function() {
+            document.getElementById('result-popup').style.display = "none";
+        }
+
+        // Kích hoạt giao diện bài kiểm tra trắc nghiệm tương tác
+        initializeQuiz();
+    </script>
+</body>
+</html>
